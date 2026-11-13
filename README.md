@@ -27,7 +27,8 @@ The `Front-end/` directory contains an earlier standalone prototype. It is **not
 
 - Use HTTPS with an internal certificate for actual LAN accounts; HTTP is cleartext even inside a building.
 - Keep the database on the server's local drive. Back it up with `node deploy/backup.js <database-path> <new-backup-path>`.
-- Email/SMS password reset, notifications, legacy SQL Server import, multi-server clustering, and automatic schema migrations are not implemented.
+- Email/SMS password reset, notifications, legacy SQL Server import, and multi-server clustering are not implemented. Existing SQLite databases receive small idempotent startup migrations (for example seeded label updates and `groups.spaceId` backfill); unrelated legacy SQL schemas are still not imported automatically.
+- Authenticated users record item use and lending from inventory; reviewers mark tool/device returns and compensated material payments; the Usage tracker summarizes quantities used, return durations, persisted low-stock intervals, and a UTC-grouped activity graph (given out vs returned vs reimbursed item quantities by day, ISO week, or month).
 - Windows startup, firewall scope, permissions, and proxy configuration must be verified on the target server; local tests do not establish a deployed service.
 
 See `Front-end/REQS_V2.md` and `Database/REQS.txt` for the requirements used to design the workflows. Consult the included license files before redistributing this repository.
